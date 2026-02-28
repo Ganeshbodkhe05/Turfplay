@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/turfday
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 32MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:replace-with-strong-32-byte-secret-key-value}
+    expiration-ms: 86400000
+  seed:
+    admin:
+      username: ${ADMIN_USERNAME:ganeshbodakhe}
+      password: ${ADMIN_PASSWORD:Gnb@7447719609}
+      email: ${ADMIN_EMAIL:admin@turfday.in}
